@@ -1,0 +1,57 @@
+gcp:
+  project_id: ${GCP_PROJECT_ID}
+  region: ${GCP_REGION}
+  bq_dataset: ${GCP_BQ_DATASET}
+  bq_location: ${GCP_BQ_LOCATION}
+  vertex_bucket: ${GCP_VERTEX_BUCKET}
+
+talon:
+  base_url: ${TALONE_BASE_URL}
+  api_key: ${TALONE_API_KEY}
+  app_id: ${TALONE_APP_ID}
+  page_size: 1000
+
+pipeline:
+  schedule_cron: "0 3 * * *"   # 03:00 UTC daily
+  service_account: ${PIPELINE_SERVICE_ACCOUNT}
+
+interaction:
+  redemption_weight: 3.0
+  cart_weight: 1.0
+  lookback_days: 180
+
+models:
+  offer_clustering:
+    model_id: sortinghat_offer_clusters
+    num_clusters: 8
+    max_iterations: 50
+    early_stop: true
+  matrix_factorization:
+    model_id: sortinghat_mf_model
+    num_factors: 16
+    num_iterations: 20
+    l2_reg: 0.1
+    wals_alpha: 40
+    min_map_threshold: 0.01   # pipeline fails if MAP falls below this
+
+  # Composite weights for default_offer_ranking (must sum to 1.0)
+  default_ranking:
+    popularity_weight: 0.5
+    discount_weight: 0.3
+    urgency_weight: 0.2
+
+  offer_categories:
+    - electronics
+    - clothing
+    - food
+    - home
+    - sports
+    - beauty
+
+serving:
+  top_n: ${SERVING_TOP_N}
+  host: ${SERVING_HOST}
+  port: ${SERVING_PORT}
+  # TTL (seconds) for in-process caches
+  default_ranking_cache_ttl: 300    # 5 minutes
+  active_offers_cache_ttl: 300      # 5 minutes

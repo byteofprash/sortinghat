@@ -1,0 +1,23 @@
+# Google Cloud — core
+google-cloud-aiplatform>=1.50.0
+google-cloud-bigquery>=3.17.0
+google-cloud-bigquery-storage>=2.24.0   # Arrow-based fast BQ reads
+
+# Vertex AI Pipelines (KFP v2)
+kfp>=2.7.0
+google-cloud-pipeline-components>=2.13.0
+
+# Serving
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+
+# HTTP client (Talon.one API)
+requests>=2.31.0
+
+# Configuration
+pydantic>=2.7.0
+pydantic-settings>=2.2.0
+PyYAML>=6.0.1
+python-dotenv>=1.0.1
+
+# No TensorFlow, no scikit-learn — all ML runs inside BigQuery ML.
